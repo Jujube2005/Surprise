@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surprise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="bg-hearts" class="bg-hearts"></div>
+
+
+  <!-- Screen 1: The Surprise Box -->
+  <div id="s1" class="screen show">
+    <h1>You have a special package! 🎁</h1>
+    <div class="box-container" onclick="openBox()">
+      <img src="box.png" class="box" alt="Gift Box">
+    </div>
+    <p>Click the box to see what's inside...</p>
+  </div>
+
+  <!-- Screen 2: The Jigsaw Puzzle -->
+  <div id="s2" class="screen">
+    <h3>Assemble the Memory ✨</h3>
+    <p>Click two pieces to swap them. Put the picture together!</p>
+    <div id="puzzle"></div>
+    <div id="puzzle-status"></div>
+  </div>
+
+  <!-- Screen 3: The Mini Quiz -->
+  <div id="s3" class="screen">
+    <h3>Unlock the Final Piece 🔐</h3>
+    <p>To find the missing piece, answer this correctly:</p>
+    <h2 style="font-family: 'Outfit'; margin-bottom: 2rem;">What food does P'Bea dislike?</h2>
+
+    <div class="options-container">
+      <button class="option" onclick="ans(false)">🍊 Orange</button>
+      <button class="option" onclick="ans(true)">🍌 Banana</button>
+      <button class="option" onclick="ans(false)">🍚 Rice</button>
+      <button class="btn-primary" style="background: #ccc; margin-top: 1rem;" onclick="show('s2')">Back to
+        Puzzle</button>
+    </div>
+
+    <p id="msg"></p>
+  </div>
+
+  <!-- Screen 4: Final Message -->
+  <div id="s4" class="screen">
+    <div class="heart-decoration">💖</div>
+    <h1>Happy Valentine's Day!</h1>
+    <img src="pbea.png" class="pbea-img" alt="P'Bea">
+    <p class="final-p">You solved it! You're so clever!</p>
+    <h2>รางวัลคือ... พี่เอง พีเบ้! เย้! ✨</h2>
+    <p style="font-size: 1rem; margin-top: 1rem; color: #fb6f92; font-weight: 600;">I love you so much! 💝</p>
+    <button class="btn-primary" style="margin-top: 1.5rem;" onclick="show('s5')">กดเติมพลังรัก 💖</button>
+  </div>
+
+  <!-- Screen 5: Heart Clicker -->
+  <div id="s5" class="screen">
+    <div class="heart-counter">
+      Love Coins: <span id="heart-count">0</span> 💝
+    </div>
+    <p id="heart-msg" class="heart-msg">มาเติมรักให้พี่เบ้กัน! 💞</p>
+
+    <div id="click-zone" class="click-zone" onclick="spawnHeart(event)" ontouchstart="spawnHeart(event)">
+      <p class="click-hint">คลิกตรงไหนก็ได้เพื่อส่งใจให้พี่เบ้!</p>
+    </div>
+    <div style="display: flex; gap: 10px; justify-content: center; margin-top: 1rem;">
+      <button class="btn-primary" onclick="show('s4')" style="background: #ccc; margin-top: 0;">ย้อนกลับ</button>
+      <button id="send-btn" class="btn-primary" onclick="sendLove()"
+        style="margin-top: 0; background: #ff4d6d;">ส่งความรักให้พี่เบ้ 💌</button>
+    </div>
+  </div>
+
+  <!-- Screen 6: Success -->
+  <div id="s6" class="screen">
+    <div class="heart-decoration" style="font-size: 5rem;">💌</div>
+    <h1>ส่งสำเร็จแล้ว!</h1>
+    <p class="final-p">ความรักจำนวน <span id="final-heart-count"
+        style="font-weight: bold; color: var(--accent-pink); font-size: 1.5rem;">0</span> ดวง</p>
+    <p class="final-p">ถูกส่งถึงพี่เบ้เรียบร้อยแล้วจ้าาา</p>
+    <div class="pbea-img-small-container">
+      <img src="pbea.png" class="pbea-img" style="width: 150px; height: 150px;" alt="P'Bea">
+    </div>
+    <button class="btn-primary" onclick="location.reload()">เริ่มใหม่อีกรอบ 🔄</button>
+  </div>
+
+  <audio id="music" src="music.mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
